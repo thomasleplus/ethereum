@@ -309,10 +309,10 @@ the deliberate strict equality in `isBalanceConsistent()`.
 
 ### CI
 
-| Workflow  | Does                                                      |
-| --------- | --------------------------------------------------------- |
-| `Foundry` | Installs Foundry and forge-std, runs `forge test`         |
-| `Solc`    | Compiles every `.sol` with `solc` 0.8.39 and runs Slither |
+| Workflow  | Does                                                          |
+| --------- | ------------------------------------------------------------- |
+| `Foundry` | Installs Foundry and forge-std, runs `forge test` and Slither |
+| `Solc`    | Compiles the contracts with `solc` 0.8.39                     |
 
 ## Requirements
 

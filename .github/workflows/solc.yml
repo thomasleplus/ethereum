@@ -41,25 +41,10 @@ jobs:
             echo "solc ${latest} is available, update SOLC_VERSION." >&2
             exit 1
           fi
-      - name: Install Slither
-        shell: bash
-        run: |
-          set -euo pipefail
-          IFS=$'\n\t'
-          pipx ensurepath
-          pipx install slither-analyzer==0.11.6
-          if pipx upgrade slither-analyzer | tee -a /dev/stderr | grep -q -e '^upgraded '; then
-            exit 1
-          fi
-      - name: Run Slither
-        shell: bash
-        run: |
-          set -euo pipefail
-          IFS=$'\n\t'
-          find . -name '*.sol' -type f -print -exec slither {} \;
       - name: Build
         shell: bash
         run: |
           set -euo pipefail
           IFS=$'\n\t'
-          find . -name '*.sol' -type f -print -exec solc {} \;
+          # The tests import forge-std, so only the Foundry job can build them.
+          find samples/contracts -name '*.sol' -type f -print -exec solc {} +
