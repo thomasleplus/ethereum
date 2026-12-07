@@ -14,6 +14,9 @@ jobs:
   solc:
     name: Build with Solc
     runs-on: ubuntu-latest
+    env:
+      # Read by the solc wrapper that solc-select installs.
+      SOLC_VERSION: 0.8.39
     steps:
       - name: Check out
         uses: actions/checkout@v7.0.1
@@ -25,33 +28,23 @@ jobs:
         run: |
           set -euo pipefail
           IFS=$'\n\t'
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y software-properties-common
-          sudo add-apt-repository -y ppa:ethereum/ethereum
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y solc=1:0.8.30-0ubuntu1~noble
-          if sudo apt-get -s upgrade solc | tee -a /dev/stderr | grep -q -e '^Inst solc '; then
-            exit 1
-          fi
-      - name: Install Slither
-        shell: bash
-        run: |
-          set -euo pipefail
-          IFS=$'\n\t'
           pipx ensurepath
-          pipx install slither-analyzer==0.11.6
-          if pipx upgrade slither-analyzer | tee -a /dev/stderr | grep -q -e '^upgraded '; then
+          pipx install solc-select==1.2.0
+          if pipx upgrade solc-select | tee -a /dev/stderr | grep -q -e '^upgraded '; then
             exit 1
           fi
-      - name: Run Slither
-        shell: bash
-        run: |
-          set -euo pipefail
-          IFS=$'\n\t'
-          find . -name '*.sol' -type f -print -exec slither {} \;
+          # Downloads the official build and checks its SHA-256 and Keccak-256.
+          solc-select install "${SOLC_VERSION}"
+          solc --version
+          latest="$(curl -fsSL https://binaries.soliditylang.org/linux-amd64/list.json | jq -r '.latestRelease')"
+          if [ "${latest}" != "${SOLC_VERSION}" ]; then
+            echo "solc ${latest} is available, update SOLC_VERSION." >&2
+            exit 1
+          fi
       - name: Build
         shell: bash
         run: |
           set -euo pipefail
           IFS=$'\n\t'
-          find . -name '*.sol' -type f -print -exec solc {} \;
+          # The tests import forge-std, so only the Foundry job can build them.
+          find samples/contracts -name '*.sol' -type f -print -exec solc {} +

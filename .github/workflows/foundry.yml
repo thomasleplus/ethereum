@@ -27,3 +27,19 @@ jobs:
         run: forge install foundry-rs/forge-std
       - name: Run tests
         run: forge test -vvv
+      - name: Install Slither
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          pipx ensurepath
+          pipx install slither-analyzer==0.11.6
+          if pipx upgrade slither-analyzer | tee -a /dev/stderr | grep -q -e '^upgraded '; then
+            exit 1
+          fi
+      - name: Run Slither
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          slither . --fail-pedantic
