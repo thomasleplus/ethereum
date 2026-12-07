@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Read by the solc wrapper that solc-select installs.
-      SOLC_VERSION: 0.8.30
+      SOLC_VERSION: 0.8.39
     steps:
       - name: Check out
         uses: actions/checkout@v7.0.1
