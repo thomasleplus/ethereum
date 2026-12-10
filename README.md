@@ -1,6 +1,7 @@
 # Ethereum
 
-[![Solc](https://github.com/thomasleplus/ethereum/workflows/Solc/badge.svg)](https://github.com/thomasleplus/ethereum/actions?query=workflow:"Solc")
+[![Solc](https://github.com/thomasleplus/ethereum/actions/workflows/solc.yml/badge.svg?branch=main)](https://github.com/thomasleplus/ethereum/actions?query=workflow:"Solc"+branch:main)
+[![Foundry](https://github.com/thomasleplus/ethereum/actions/workflows/foundry.yml/badge.svg?branch=main)](https://github.com/thomasleplus/ethereum/actions?query=workflow:"Foundry"+branch:main)
 
 Musings with Ethereum smart contracts.
 
