@@ -3,9 +3,9 @@ src = "samples/contracts"
 test = "test"
 out = "out"
 libs = ["lib"]
-solc = "0.8.39"
+solc = "0.9.0"
 # The reentrancy guard uses transient storage (EIP-1153), which needs Cancun or later.
-# "osaka" is solc 0.8.39's own default, so `forge` and the bare `solc` CI job agree.
+# "osaka" is solc 0.9.0's own default, so `forge` and the bare `solc` CI job agree.
 evm_version = "osaka"
 
 [invariant]

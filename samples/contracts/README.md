@@ -312,14 +312,14 @@ the deliberate strict equality in `isBalanceConsistent()`.
 | Workflow  | Does                                                          |
 | --------- | ------------------------------------------------------------- |
 | `Foundry` | Installs Foundry and forge-std, runs `forge test` and Slither |
-| `Solc`    | Compiles the contracts with `solc` 0.8.39                     |
+| `Solc`    | Compiles the contracts with `solc` 0.9.0                      |
 
 ## Requirements
 
-- Solidity **0.8.39** (pinned, not a `^` range).
+- Solidity **0.9.0** (pinned, not a `^` range).
 - An EVM at **Cancun or later**, for the transient-storage reentrancy
   guard. `foundry.toml` sets `evm_version = "osaka"`, which is solc
-  0.8.39's own default, so `forge` and the bare `solc` CI job agree.
+  0.9.0's own default, so `forge` and the bare `solc` CI job agree.
 
 ## Known limitations
 
